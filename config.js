@@ -1,0 +1,72 @@
+'use strict';
+
+const path = require('path');
+require('dotenv').config();
+
+const MANAGER_EMAIL = process.env.MANAGER_EMAIL || 'robob@mail.ru';
+const PORT = Number(process.env.PORT) || 3000;
+const PUBLIC_URL = (process.env.PUBLIC_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
+const PAYMENT_MODE = process.env.PAYMENT_MODE || 'demo';
+
+// Комплекты рабочих листов. Файлы лежат в public/assets/pdf и отдаются только после оплаты.
+const SETS = {
+  reading: {
+    id: 'reading',
+    title: 'Комплект «Чтение»',
+    short: 'Чтение',
+    price: 750,
+    files: [
+      { id: 'reading-letter-t', title: 'Рабочий лист «Буква Т»', file: 'reading-letter-t.pdf' },
+      { id: 'reading-soft-sign', title: 'Рабочий лист «Разделительный Ь»', file: 'reading-soft-sign.pdf' }
+    ]
+  },
+  math: {
+    id: 'math',
+    title: 'Комплект «Математика»',
+    short: 'Математика',
+    price: 750,
+    files: [
+      { id: 'math-number-2', title: 'Рабочий лист «Знакомство с числом 2»', file: 'math-number-2.pdf' },
+      { id: 'math-number-3', title: 'Рабочий лист «Математика: число 3»', file: 'math-number-3.pdf' }
+    ]
+  }
+};
+
+const COMBINED = {
+  id: 'both',
+  title: 'Оба комплекта',
+  short: 'Чтение + Математика',
+  price: 1200,
+  files: [...SETS.reading.files, ...SETS.math.files]
+};
+
+const ORDER_OPTIONS = {
+  reading: SETS.reading,
+  math: SETS.math,
+  both: COMBINED
+};
+
+const PDF_DIR = path.join(__dirname, 'public', 'assets', 'pdf');
+// DATA_DIR выносится в переменную окружения: на Amvera (и других PaaS) папка
+// проекта пересоздаётся при перезапуске, а заказы должны сохраняться.
+// Укажите DATA_DIR=/amvera/data (или путь постоянного хранилища вашего провайдера).
+const DATA_DIR = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.join(__dirname, 'data');
+const OUTBOX_DIR = path.join(DATA_DIR, 'outbox');
+
+const smtpConfigured = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+
+module.exports = {
+  MANAGER_EMAIL,
+  PORT,
+  PUBLIC_URL,
+  PAYMENT_MODE,
+  SETS,
+  COMBINED,
+  ORDER_OPTIONS,
+  PDF_DIR,
+  DATA_DIR,
+  OUTBOX_DIR,
+  smtpConfigured
+};

@@ -1,0 +1,16 @@
+{
+  "name": "doshkolyata-worksheets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт для рекламы и продажи готовых комплектов рабочих листов для дошкольников",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "nodemailer": "^11.2.0"
+  }
+}

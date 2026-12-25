@@ -1,0 +1,23 @@
+first:
+  image: node:20-alpine
+  appName: doshkolyata
+  containerPort: 3000
+  size: 256M
+  env:
+    NODE_ENV: production
+    PORT: "3000"
+    # Адрес, на который приходят уведомления о подтверждённых заказах
+    MANAGER_EMAIL: robob@mail.ru
+    # Демо-оплата. При подключении платёжного сервиса заменить.
+    PAYMENT_MODE: demo
+    # Публичный адрес сайта — указать домен после привязки (https://ваш-домен.ru)
+    PUBLIC_URL: https://doshkolyata.amvera.io
+    # Постоянное хранилище заказов. Каталог создаётся автоматически.
+    DATA_DIR: /amvera/data
+    # Почтовый ящик для отправки писем. Заполнить в панели Amvera
+    # (переменные окружения приложения), а не здесь:
+    # SMTP_HOST: smtp.mail.ru
+    # SMTP_PORT: "465"
+    # SMTP_USER: your-mail@mail.ru
+    # SMTP_PASS: пароль_приложения
+    # MAIL_FROM: your-mail@mail.ru
