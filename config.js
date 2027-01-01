@@ -5,8 +5,13 @@ require('dotenv').config();
 
 const MANAGER_EMAIL = process.env.MANAGER_EMAIL || 'robob@mail.ru';
 const PORT = Number(process.env.PORT) || 3000;
-const PUBLIC_URL = (process.env.PUBLIC_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
 const PAYMENT_MODE = process.env.PAYMENT_MODE || 'demo';
+
+// Публичный адрес сайта: нужен для ссылок на скачивание в письмах.
+// На Amvera адрес можно не задавать — подставится домен приложения.
+const AMVERA_DEFAULT_URL = 'https://list-doskol-nika-vladimir64.msk1.amvera.tech';
+const DEFAULT_PUBLIC_URL = process.env.AMVERA ? AMVERA_DEFAULT_URL : `http://localhost:${PORT}`;
+const PUBLIC_URL = (process.env.PUBLIC_URL || DEFAULT_PUBLIC_URL).replace(/\/+$/, '');
 
 // Комплекты рабочих листов. Файлы лежат в public/assets/pdf и отдаются только после оплаты.
 const SETS = {
@@ -46,7 +51,9 @@ const ORDER_OPTIONS = {
   both: COMBINED
 };
 
-const PDF_DIR = path.join(__dirname, 'public', 'assets', 'pdf');
+// PDF лежат ВНЕ public/: статика их не раздаёт, файлы выдаются только через
+// /api/download/:orderId/:fileId с токеном оплаченного заказа.
+const PDF_DIR = path.join(__dirname, 'files');
 // Заказы и письма нельзя хранить в папке проекта: на Amvera (и других PaaS)
 // она пересоздаётся при перезапуске. Постоянное хранилище Amvera монтируется
 // в /data (см. run.persistenceMount в amvera.yml) и помечается переменной AMVERA=1.
