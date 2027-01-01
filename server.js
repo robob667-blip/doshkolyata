@@ -9,6 +9,8 @@ const {
   PAYMENT_MODE,
   ORDER_OPTIONS,
   PDF_DIR,
+  DATA_DIR,
+  OUTBOX_DIR,
   MANAGER_EMAIL,
   smtpConfigured
 } = require('./config');
@@ -195,10 +197,17 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`Сайт запущен: ${PUBLIC_URL}`);
+  console.log(`Данные (заказы и письма): ${DATA_DIR}`);
   console.log(`Оплата: ${PAYMENT_MODE === 'demo' ? 'демо-режим (без списания)' : PAYMENT_MODE}`);
   console.log(
     smtpConfigured
       ? `Почта: SMTP ${process.env.SMTP_HOST}, письма покупателю и на ${MANAGER_EMAIL}`
-      : `Почта: SMTP не настроен — письма сохраняются в папку outbox/`
+      : `Почта: SMTP не настроен — письма сохраняются в папку ${OUTBOX_DIR}`
   );
+  if (process.env.AMVERA && !process.env.PUBLIC_URL) {
+    console.warn(
+      'Внимание: PUBLIC_URL не задан. Ссылки на PDF в письмах будут вести на localhost. ' +
+        'Добавьте PUBLIC_URL в переменные окружения приложения на Amvera.'
+    );
+  }
 });

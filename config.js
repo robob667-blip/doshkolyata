@@ -47,12 +47,14 @@ const ORDER_OPTIONS = {
 };
 
 const PDF_DIR = path.join(__dirname, 'public', 'assets', 'pdf');
-// DATA_DIR выносится в переменную окружения: на Amvera (и других PaaS) папка
-// проекта пересоздаётся при перезапуске, а заказы должны сохраняться.
-// Укажите DATA_DIR=/amvera/data (или путь постоянного хранилища вашего провайдера).
+// Заказы и письма нельзя хранить в папке проекта: на Amvera (и других PaaS)
+// она пересоздаётся при перезапуске. Постоянное хранилище Amvera монтируется
+// в /data (см. run.persistenceMount в amvera.yml) и помечается переменной AMVERA=1.
+const IS_AMVERA = process.env.AMVERA === '1' || Boolean(process.env.AMVERA);
+const DEFAULT_DATA_DIR = IS_AMVERA ? '/data' : path.join(__dirname, 'data');
 const DATA_DIR = process.env.DATA_DIR
   ? path.resolve(process.env.DATA_DIR)
-  : path.join(__dirname, 'data');
+  : DEFAULT_DATA_DIR;
 const OUTBOX_DIR = path.join(DATA_DIR, 'outbox');
 
 const smtpConfigured = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
