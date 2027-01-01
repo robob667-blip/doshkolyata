@@ -1,0 +1,12 @@
+meta:
+  environment: node
+  toolchain:
+    name: npm
+    version: "20"
+
+run:
+  scriptName: server.js
+  containerPort: 3000
+  # Постоянное хранилище Amvera монтируется сюда. В config.js этот путь
+  # используется как DATA_DIR: заказы и письма не теряются при перезапуске.
+  persistenceMount: /data

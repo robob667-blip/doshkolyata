@@ -1,12 +1,19 @@
 meta:
-  environment: node
+  environment: nodejs
   toolchain:
     name: npm
     version: "20"
-
+build:
+  skip: false
+  additionalCommands: null
+  artifacts:
+    "*": /
 run:
   scriptName: server.js
-  containerPort: 3000
-  # Постоянное хранилище Amvera монтируется сюда. В config.js этот путь
-  # используется как DATA_DIR: заказы и письма не теряются при перезапуске.
+  scriptArguments: null
+  nodeArguments: null
+  command: null
   persistenceMount: /data
+  containerPort: 3000
+  singleton: true
+  zeroDowntime: false

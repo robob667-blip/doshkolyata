@@ -204,10 +204,10 @@ app.listen(PORT, () => {
       ? `Почта: SMTP ${process.env.SMTP_HOST}, письма покупателю и на ${MANAGER_EMAIL}`
       : `Почта: SMTP не настроен — письма сохраняются в папку ${OUTBOX_DIR}`
   );
-  if (process.env.AMVERA && !process.env.PUBLIC_URL) {
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)/.test(PUBLIC_URL)) {
     console.warn(
-      'Внимание: PUBLIC_URL не задан. Ссылки на PDF в письмах будут вести на localhost. ' +
-        'Добавьте PUBLIC_URL в переменные окружения приложения на Amvera.'
+      `Внимание: PUBLIC_URL = ${PUBLIC_URL}. Ссылки на PDF в письмах будут вести на localhost. ` +
+        'Задайте PUBLIC_URL в переменных окружения приложения.'
     );
   }
 });
